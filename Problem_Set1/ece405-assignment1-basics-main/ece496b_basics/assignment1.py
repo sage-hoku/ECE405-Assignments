@@ -57,9 +57,27 @@ def problem_2c():
     except UnicodeDecodeError as e:
         print(f'Error: {e}')
 
+# bpe tokenizer
+### params: ###
+# input_path: str Path to a text file with BPE tokenizer training data
+# vocab_size: int A non-negative integer that defines the maximum final vocabulary size (including
+#   the initial byte vocabulary, vocabulary items produced from merging, and any special tokens).
+# special_tokens: list[str] A list of strings to add to the vocabulary. These special tokens do not
+#   otherwise affect BPE training.
+#
+### returns: ###
+# vocab: dict[int, bytes] The tokenizer vocabulary, a mapping from int (token ID in the vocabu￾lary) to bytes (token bytes).
+# merges: list[tuple[bytes, bytes]] A list of BPE merges produced from training. Each list
+#   item is a tuple of bytes (<token1>, <token2>), representing that <token1> was merged with
+#   <token2>. The merges should be ordered by order of creation.
+def train_bpe(input_path: str, vocab_size: int, special_tokens: list[str]):
+    # pretokenization
+    print()
+
 
 def __main__():
     helpers.problem_set([problem_1a, problem_1b, problem_1c], problem_number='2.1', label='unicode1', desc='Understanding Unicode')
     helpers.problem_set([problem_2a, problem_2b, problem_2c], problem_number='2.2', label='unicode2', desc='Unicode Encodings')
+    helpers.problem_set([train_bpe], problem_number='2.4', label='train_bpe', desc='BPE Tokenizer Training')
 
 __main__()
